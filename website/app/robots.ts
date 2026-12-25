@@ -1,8 +1,4 @@
 import type { MetadataRoute } from "next";
-
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://mehrnush.tvkli/sitemap.xml",
-  };
+ return { rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/api/admin"] }], sitemap: "https://mehrnush.tvkli/sitemap.xml" };
 }
