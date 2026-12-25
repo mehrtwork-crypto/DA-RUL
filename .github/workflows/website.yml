@@ -1,0 +1,27 @@
+name: Website checks
+on:
+  push:
+    paths:
+      - "website/**"
+  pull_request:
+    paths:
+      - "website/**"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx prisma generate
+      - run: npm run build
+        env:
+          DATABASE_URL: postgresql://build:build@localhost:5432/builddb
+          ADMIN_USERNAME: build-user
+          ADMIN_PASSWORD: build-only-not-for-production

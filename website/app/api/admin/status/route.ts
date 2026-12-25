@@ -8,6 +8,10 @@ const schema = z.object({
 });
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  if (origin && new URL(origin).origin !== new URL(request.url).origin) {
+    return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 403 });
+  }
   const form = await request.formData();
   const parsed = schema.safeParse({ id: form.get("id"), status: form.get("status") });
   if (!parsed.success) return NextResponse.redirect(new URL("/admin?error=invalid", request.url));
